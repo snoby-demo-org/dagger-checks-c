@@ -85,6 +85,10 @@ APT_PACKETS = (
     "build-essential autoconf automake pkg-config ccache "
     "libcurl4-openssl-dev libjansson-dev libssl-dev libgmp-dev "
     "libhwloc-dev zlib1g-dev patch "
+    # clang/lld (v2.1.0): projects with a clang-specific recipe (e.g. ccminer-verus's
+    # zen4 profile) declare per-variant CC/CXX in checks.build.matrix; the toolchain
+    # must ship both compilers so every variant can actually be built and verified.
+    "clang lld "
     # autotools builds whose depends system self-hosts heavy deps (e.g. veruscoin:
     # depends downloads rust 1.69 + bdb + boost itself — NO host rustc/cargo needed):
     "libtool ncurses-dev unzip wget bsdmainutils python3 python-is-python3 "
