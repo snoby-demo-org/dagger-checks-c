@@ -85,10 +85,12 @@ APT_PACKETS = (
     "build-essential autoconf automake pkg-config ccache "
     "libcurl4-openssl-dev libjansson-dev libssl-dev libgmp-dev "
     "libhwloc-dev zlib1g-dev patch "
-    # clang/lld (v2.1.0): projects with a clang-specific recipe (e.g. ccminer-verus's
-    # zen4 profile) declare per-variant CC/CXX in checks.build.matrix; the toolchain
-    # must ship both compilers so every variant can actually be built and verified.
-    "clang lld "
+    # clang-20/lld-20 (v2.1.0, pinned v2.1.1): projects with a clang-specific recipe
+    # (e.g. ccminer-verus's zen4 profile) declare per-variant CC/CXX in
+    # checks.build.matrix. Version 20 is deliberate — clang 18 (the ubuntu:24.04
+    # default) rejects __builtin_cpu_supports("vaes"), so a source tree written
+    # against clang 19+ cannot compile there. 20 is the distro candidate.
+    "clang-20 lld-20 "
     # autotools builds whose depends system self-hosts heavy deps (e.g. veruscoin:
     # depends downloads rust 1.69 + bdb + boost itself — NO host rustc/cargo needed):
     "libtool ncurses-dev unzip wget bsdmainutils python3 python-is-python3 "
